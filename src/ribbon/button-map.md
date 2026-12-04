@@ -44,7 +44,7 @@ Tab: **Tools By Sanat**. Status: OK = name matches a Sub exactly, ? = my guess, 
 ## Group: Utilities (added later)
 | Button label | Macro (Module.Sub) | Status |
 |---|---|---|
-| Bill Script | BillScript.GenerateBillScript | OK |
+| Bill Script (also Ctrl+Shift+E) | BillScript.GenerateBillScript | OK |
 
 ## Group: Bill Bot
 | Button label | Macro (Module.Sub) | Status |

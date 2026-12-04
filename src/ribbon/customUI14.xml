@@ -32,7 +32,7 @@
           <box id="box_grpUtilities_3" boxStyle="vertical">
             <button id="btnPasswordBreaker" label="Password Breaker" screentip="Password Breaker" size="normal" image="btnPasswordBreaker" tag="Break_Password.PasswordBreaker" onAction="RunMacro"/>
             <button id="btnWisdomStkreport" label="Wisdom Stock Report" screentip="Stkreport.Wisdom_Stkreport" size="normal" image="btnWisdomStkreport" tag="Wisdom_Stkreport.Wisdom_Stkreport" onAction="RunMacro"/>
-            <button id="btnBillScript" label="Bill Script" screentip="Copy a script that ticks the selected bills" size="normal" image="btnBillScript" tag="BillScript.GenerateBillScript" onAction="RunMacro"/>
+            <button id="btnBillScript" label="Bill Script" screentip="Copy a script that ticks the selected bills (Ctrl+Shift+E)" size="normal" image="btnBillScript" tag="BillScript.GenerateBillScript" onAction="RunMacro"/>
           </box>
         </group>
 

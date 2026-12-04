@@ -6,12 +6,21 @@ Public Const ADDIN_VERSION As String = "0.1.0"
 
 ' Every ribbon button passes its macro name in the control's Tag.
 Public Sub RunMacro(control As IRibbonControl)
+    RunTag control.Tag
+End Sub
+
+' Ctrl+Shift+E (assigned in ThisWorkbook): the same as pressing the Bill Script button.
+Public Sub ShortcutBillScript()
+    RunTag "BillScript.GenerateBillScript"
+End Sub
+
+Private Sub RunTag(ByVal tag As String)
     On Error GoTo Fail
-    If Not modGuard.CanRun(control.Tag) Then Exit Sub    ' wrong file open: explained, nothing runs
-    Application.Run "'" & ThisWorkbook.Name & "'!" & control.Tag
+    If Not modGuard.CanRun(tag) Then Exit Sub    ' wrong file open: explained, nothing runs
+    Application.Run "'" & ThisWorkbook.Name & "'!" & tag
     Exit Sub
 Fail:
-    MsgBox "Could not run '" & control.Tag & "'." & vbCrLf & Err.Description, vbExclamation, "Tools By Sanat"
+    MsgBox "Could not run '" & tag & "'." & vbCrLf & Err.Description, vbExclamation, "Tools By Sanat"
 End Sub
 
 ' Opens the folder with settings.csv and party_master.csv (creates empty templates if missing).
