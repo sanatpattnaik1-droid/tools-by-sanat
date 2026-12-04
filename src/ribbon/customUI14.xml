@@ -32,6 +32,7 @@
           <box id="box_grpUtilities_3" boxStyle="vertical">
             <button id="btnPasswordBreaker" label="Password Breaker" screentip="Password Breaker" size="normal" image="btnPasswordBreaker" tag="Break_Password.PasswordBreaker" onAction="RunMacro"/>
             <button id="btnWisdomStkreport" label="Wisdom Stock Report" screentip="Stkreport.Wisdom_Stkreport" size="normal" image="btnWisdomStkreport" tag="Wisdom_Stkreport.Wisdom_Stkreport" onAction="RunMacro"/>
+            <button id="btnBillScript" label="Bill Script" screentip="Copy a script that ticks the selected bills" size="normal" image="btnBillScript" tag="BillScript.GenerateBillScript" onAction="RunMacro"/>
           </box>
         </group>
 
@@ -61,9 +62,6 @@
           <box id="box_grpBillBot_1" boxStyle="vertical">
             <button id="btnBillPurchase" label="Purchase Details" screentip="Bill Bot: Process Purchase Details" size="normal" image="btnBillPurchase" tag="BillBot.ProcessPurchaseDetails" onAction="RunMacro"/>
             <button id="btnBillSale" label="Sale Details" screentip="Bill Bot: Process Sale Details" size="normal" image="btnBillSale" tag="BillBot.ProcessSaleDetails" onAction="RunMacro"/>
-            <button id="btnBillScript" label="Bill Script" screentip="Copy a script that ticks the selected bills" size="normal" image="btnBillScript" tag="BillScript.GenerateBillScript" onAction="RunMacro"/>
-          </box>
-          <box id="box_grpBillBot_2" boxStyle="vertical">
             <button id="btnBillSetup" label="Bill Bot Setup" screentip="Choose the item master workbook and the bill_bot folder" size="normal" image="btnBillSetup" tag="BillBot.SetupBillBot" onAction="RunMacro"/>
           </box>
         </group>
