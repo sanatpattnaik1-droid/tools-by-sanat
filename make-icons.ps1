@@ -35,6 +35,8 @@ $icons = @(
     @('btnRilPoToExcel',           0xE7C3, $blue),   @('btnProcessAmendment',      0xE72C, $blue),
     @('btnInsertBrandAsn',         0xE8EC, $blue),   @('btnRilAppointment',        0xE787, $blue),
     @('btnCheckUpdates',           0xE895, $teal),   @('btnSettings',              0xE713, $violet),
+    @('btnBillPurchase',           0xE896, $green),  @('btnBillSale',              0xE898, $orange),
+    @('btnBillScript',             0xE943, $indigo), @('btnBillSetup',             0xE90F, $teal),
     @('mnu_Dms',                   0xE8FD, $orange)      # the compact DMS TATA drop-down button
 )
 

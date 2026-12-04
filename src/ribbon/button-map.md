@@ -41,6 +41,14 @@ Tab: **Tools By Sanat**. Status: OK = name matches a Sub exactly, ? = my guess, 
 | Insert Brand Name ASN | RIL_Insert_Brand_Name_ASN.RIL_Insert_Brand_Name_ASN | OK |
 | RIL Appointment | RIL_Appointment_Auto.RIL_Appointment | OK (single button, old duplicate removed) |
 
+## Group: Bill Bot
+| Button label | Macro (Module.Sub) | Status |
+|---|---|---|
+| Purchase Details | BillBot.ProcessPurchaseDetails | OK |
+| Sale Details | BillBot.ProcessSaleDetails | OK |
+| Bill Script | BillScript.GenerateBillScript | OK |
+| Bill Bot Setup | BillBot.SetupBillBot | OK |
+
 ## Dropped (your decision)
 Sale Comp, PDF to Excel, Random Distribute Items.
 

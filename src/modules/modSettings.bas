@@ -30,6 +30,12 @@ Public Function SettingValue(ByVal key As String) As String
     If mSettings.Exists(key) Then SettingValue = SafeText(mSettings(key))
 End Function
 
+' Like SettingValue, but says nothing when there is no settings.csv yet (for tools that ask for the value themselves).
+Public Function SavedSetting(ByVal key As String) As String
+    If Len(Dir(SettingsDir() & SETTINGS_FILE)) = 0 Then Exit Function
+    SavedSetting = SettingValue(key)
+End Function
+
 ' Text that comes from a file must never turn into a formula when it is written to a cell:
 ' a leading = + - @ (or tab / line break) gets a text prefix, as Excel does for "'=1+1".
 Public Function SafeText(ByVal s As String) As String

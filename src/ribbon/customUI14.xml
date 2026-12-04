@@ -57,6 +57,17 @@
           </box>
         </group>
 
+        <group id="grpBillBot" label="Bill Bot">
+          <box id="box_grpBillBot_1" boxStyle="vertical">
+            <button id="btnBillPurchase" label="Purchase Details" screentip="Bill Bot: Process Purchase Details" size="normal" image="btnBillPurchase" tag="BillBot.ProcessPurchaseDetails" onAction="RunMacro"/>
+            <button id="btnBillSale" label="Sale Details" screentip="Bill Bot: Process Sale Details" size="normal" image="btnBillSale" tag="BillBot.ProcessSaleDetails" onAction="RunMacro"/>
+            <button id="btnBillScript" label="Bill Script" screentip="Copy a script that ticks the selected bills" size="normal" image="btnBillScript" tag="BillScript.GenerateBillScript" onAction="RunMacro"/>
+          </box>
+          <box id="box_grpBillBot_2" boxStyle="vertical">
+            <button id="btnBillSetup" label="Bill Bot Setup" screentip="Choose the item master workbook and the bill_bot folder" size="normal" image="btnBillSetup" tag="BillBot.SetupBillBot" onAction="RunMacro"/>
+          </box>
+        </group>
+
         <group id="grpAbout" label="About">
           <box id="box_grpAbout_1" boxStyle="vertical">
             <labelControl id="lblVersion" getLabel="GetVersionLabel"/>
