@@ -93,13 +93,16 @@ Private Sub ReadAccess()
     mReady = True
     LoadTools
     LoadProfiles
-    mWarning = "": mAllowAll = False
+    mWarning = "": mAllowAll = True       ' stays True if settings.csv cannot be read: a problem must never hide tools
     Set mAllowed = CreateObject("Scripting.Dictionary")
     mAllowed.CompareMode = 1
 
+    On Error GoTo CannotRead
     prof = Trim$(modSettings.SavedSetting(KEY_PROFILE))
     own = Trim$(modSettings.SavedSetting(KEY_ALLOW))
-    If Len(prof) = 0 And Len(own) = 0 Then mAllowAll = True: Exit Sub
+    On Error GoTo 0
+    If Len(prof) = 0 And Len(own) = 0 Then Exit Sub
+    mAllowAll = False
 
     If Len(prof) > 0 Then
         If mProfiles.Exists(prof) Then
@@ -124,6 +127,11 @@ Private Sub ReadAccess()
             mWarning = mWarning & IIf(Len(mWarning) > 0, vbLf, "") & "Unknown tool or group id in the tools settings: " & id
         End If
     Next i
+    Exit Sub
+
+CannotRead:
+    mWarning = "settings.csv could not be read (it may be open in another program), so all tools are shown." & vbLf & _
+               "Close it and restart Excel."
 End Sub
 
 ' Allows a group (all its tools) or one button. False when the id is not in the table.

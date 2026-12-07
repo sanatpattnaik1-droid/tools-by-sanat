@@ -220,10 +220,10 @@ Private Sub LoadSettings()
     stamp = FileStamp(path)
     If Not mSettings Is Nothing And stamp = mSettingsStamp Then Exit Sub
 
+    data = ReadCsv(path)               ' first: if the file cannot be opened now, the next call tries again
     Set mSettings = CreateObject("Scripting.Dictionary")
     mSettings.CompareMode = 1          ' text compare: keys are case-insensitive
     mSettingsStamp = stamp
-    data = ReadCsv(path)
     If IsEmpty(data) Then WarnMissing SETTINGS_FILE: Exit Sub
     If UBound(data, 2) < 2 Then Exit Sub
     For i = 2 To UBound(data, 1)

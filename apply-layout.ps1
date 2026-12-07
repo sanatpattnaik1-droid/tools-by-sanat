@@ -17,6 +17,13 @@ $ns = New-Object Xml.XmlNamespaceManager $cur.NameTable; $ns.AddNamespace('u', $
 $master = @{}
 foreach ($b in $cur.SelectNodes('//u:button', $ns)) { $master[$b.id] = @{ tag = $b.tag; onAction = $b.onAction; kind = 'button' } }
 $master['lblVersion'] = @{ kind = 'label' }
+# buttons parked in the hidden group are not in the ribbon XML, so their macro links are remembered here
+$parkedFile = Join-Path $PSScriptRoot 'src\ribbon\hidden-buttons.xml'
+if (Test-Path $parkedFile) {
+    foreach ($b in ([xml](Get-Content $parkedFile -Raw)).SelectNodes('/hidden/button')) {
+        if (-not $master.ContainsKey($b.id)) { $master[$b.id] = @{ tag = $b.tag; onAction = $b.onAction; kind = 'button' } }
+    }
+}
 $groupId = @{}; foreach ($g in $cur.SelectNodes('//u:group', $ns)) { $groupId[$g.label] = $g.id }
 
 function Esc($s) { [Security.SecurityElement]::Escape([string]$s) }
@@ -135,5 +142,10 @@ $x.Add(''); $x.Add('      </tab>'); $x.Add('    </tabs>'); $x.Add('  </ribbon>')
 $text = ($x -join "`r`n") + "`r`n"
 $new = [xml]$text     # must be well-formed
 [IO.File]::WriteAllText($OutXml, $text, (New-Object Text.UTF8Encoding($false)))
+if ($OutXml -eq $src) {          # a preview written elsewhere leaves the list alone
+    $parked = @('<hidden>') + @($rows | Where-Object { (& $hidden $_.Group) -and $master[$_.Id].kind -eq 'button' } | Sort-Object Id | ForEach-Object {
+        $m = $master[$_.Id]; "  <button id=`"$($_.Id)`" tag=`"$(Esc $m.tag)`" onAction=`"$(Esc $m.onAction)`"/>" }) + @('</hidden>')
+    [IO.File]::WriteAllText($parkedFile, (($parked -join "`r`n") + "`r`n"), (New-Object Text.UTF8Encoding($false)))
+}
 $btn = @($new.GetElementsByTagName('button')).Count
 "Wrote $OutXml : $(@($new.GetElementsByTagName('group')).Count) groups, $btn buttons visible, $(@($rows | Where-Object { & $hidden $_.Group }).Count) hidden."
