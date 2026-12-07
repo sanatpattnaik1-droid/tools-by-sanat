@@ -28,6 +28,7 @@ Private Const MAX_BYTES As Long = 20971520   ' 20 MB
 
 Private mDetail As String                    ' why the last check failed, shown by "Check for updates"
 Private mSoftFail As Boolean                 ' last request got no HTTP answer at all (try the next component)
+Private mBusy As Boolean                     ' a check / download is running
 
 ' Windows CryptoAPI (advapi32): present on every Windows PC, needs no .NET.
 #If VBA7 Then
@@ -72,7 +73,9 @@ Public Sub CheckNow()
     Dim r As String
     On Error Resume Next
     r = CheckAndStage()
-    If r = "off" Then
+    If r = "busy" Then
+        MsgBox "An update is already being downloaded. Try again in a minute.", vbInformation, "Tools By Sanat"
+    ElseIf r = "off" Then
         MsgBox "Updates are not set up in this installation.", vbInformation, "Tools By Sanat"
     ElseIf r = "none" Then
         MsgBox "You have the latest version (" & InstalledVersion() & ").", vbInformation, "Tools By Sanat"
@@ -179,17 +182,25 @@ Private Function InstalledVersion() As String
 End Function
 
 ' Returns "off" (not configured), "none" (up to date), "staged:<version>" (downloaded, applies at
-' next start) or "error".
+' next start), "busy" or "error".
+' Only one check at a time: Excel keeps working during a download, so another could be started meanwhile.
 Private Function CheckAndStage() As String
+    If mBusy Then CheckAndStage = "busy": Exit Function
+    mBusy = True
+    CheckAndStage = RunCheck()
+    mBusy = False
+End Function
+
+Private Function RunCheck() As String
     Dim body As Variant, json As String, remoteVer As String, url As String, sha As String, sig As String
     Dim localVer As String, pend As String, dl As String
 
-    CheckAndStage = "error"
+    RunCheck = "error"
     mDetail = ""
-    If Not UpdatesConfigured() Then CheckAndStage = "off": Exit Function
+    If Not UpdatesConfigured() Then RunCheck = "off": Exit Function
     On Error GoTo Fail
 
-    If Not HttpGet(VERSION_URL & "?t=" & Format$(Now, "yyyymmddhhnnss"), 10, body) Then mDetail = "Reading the version information failed: " & mDetail: Exit Function
+    If Not HttpGet(VERSION_URL & "?t=" & Format$(Now, "yyyymmddhhnnss"), 30, body) Then mDetail = "Reading the version information failed: " & mDetail: Exit Function
     json = StrConv(body, vbUnicode)
     remoteVer = JsonValue(json, "version")
     url = JsonValue(json, "url")
@@ -201,13 +212,13 @@ Private Function CheckAndStage() As String
 
     localVer = InstalledVersion()
     If Len(localVer) = 0 Then mDetail = "The installed add-in did not report its version.": Exit Function
-    If Not IsNewer(remoteVer, localVer) Then CheckAndStage = "none": Exit Function
+    If Not IsNewer(remoteVer, localVer) Then RunCheck = "none": Exit Function
 
     pend = DataDir() & "pending\" & MAIN_NAME
     If Len(Dir(pend)) > 0 Then
         If FileSha256(pend) = sha Then
             WriteText DataDir() & "pending\manifest.txt", remoteVer & vbCrLf & sha & vbCrLf & url & vbCrLf & sig
-            CheckAndStage = "staged:" & remoteVer
+            RunCheck = "staged:" & remoteVer
             Exit Function
         End If
     End If
@@ -229,11 +240,11 @@ Private Function CheckAndStage() As String
     If Len(Dir(pend)) > 0 Then Kill pend
     Name dl As pend
     WriteText DataDir() & "pending\manifest.txt", remoteVer & vbCrLf & sha & vbCrLf & url & vbCrLf & sig
-    CheckAndStage = "staged:" & remoteVer
+    RunCheck = "staged:" & remoteVer
     Exit Function
 Fail:
     mDetail = mDetail & "Unexpected error " & Err.Number & ": " & Err.Description
-    CheckAndStage = "error"
+    RunCheck = "error"
 End Function
 
 Private Function IsNewer(ByVal remoteVer As String, ByVal installedVer As String) As Boolean
@@ -395,9 +406,11 @@ Private Function IsAllowedUrl(ByVal url As String) As Boolean
 End Function
 
 ' Tries three Windows web components in turn and keeps the first good answer:
-'   1. MSXML2.XMLHTTP       uses the system proxy settings, but cannot follow GitHub's cross-site download redirect
-'   2. MSXML2.ServerXMLHTTP follows redirects
-'   3. WinHttp.WinHttpRequest follows redirects
+'   1. MSXML2.XMLHTTP         uses the system proxy settings, but cannot follow GitHub's cross-site download redirect
+'   2. WinHttp.WinHttpRequest follows redirects
+'   3. MSXML2.ServerXMLHTTP   follows redirects
+' GitHub serves downloads from several addresses and some networks cannot reach one of them (Windows then needs
+' about 20 seconds to move on), so the connect limit is generous and a failure here still tries the next one.
 ' Every failure is noted in mDetail so "Check for updates" can say why.
 Private Function HttpGet(ByVal url As String, ByVal timeoutSec As Long, ByRef body As Variant) As Boolean
     Dim k As Long
@@ -405,7 +418,7 @@ Private Function HttpGet(ByVal url As String, ByVal timeoutSec As Long, ByRef bo
     For k = 1 To 3
         mSoftFail = False
         If TryGet(k, url, timeoutSec, body) Then HttpGet = True: Exit Function
-        If Not mSoftFail Then Exit For      ' network down, timeout or HTTP error: another component will not help
+        If Not mSoftFail Then Exit For      ' timed out waiting, or the server answered with an error: stop
     Next k
 End Function
 
@@ -413,8 +426,8 @@ Private Function TryGet(ByVal kind As Long, ByVal url As String, ByVal timeoutSe
     Dim req As Object, t0 As Single, comp As String, st As Long, px As String
     Select Case kind
         Case 1: comp = "XMLHTTP"
-        Case 2: comp = "ServerXMLHTTP"
-        Case Else: comp = "WinHttp"
+        Case 2: comp = "WinHttp"
+        Case Else: comp = "ServerXMLHTTP"
     End Select
     On Error GoTo Fail
     Select Case kind
@@ -433,18 +446,28 @@ Private Function TryGet(ByVal kind As Long, ByVal url As String, ByVal timeoutSe
                 End If
             Loop
         Case 2
-            Set req = CreateObject("MSXML2.ServerXMLHTTP.6.0")
-            req.setTimeouts 4000, 4000, 10000, timeoutSec * 1000
-            px = IeProxy()
-            If Len(px) > 0 Then req.setProxy 2, px
-            req.Open "GET", url, False
-            req.setRequestHeader "Cache-Control", "no-cache"
-            req.send
-        Case Else
             Set req = CreateObject("WinHttp.WinHttpRequest.5.1")
-            req.SetTimeouts 4000, 4000, 10000, timeoutSec * 1000
+            req.SetTimeouts 15000, 30000, 30000, timeoutSec * 1000
             px = IeProxy()
             If Len(px) > 0 Then req.SetProxy 2, px
+            req.Open "GET", url, True                  ' in the background: Excel stays usable while it connects
+            req.setRequestHeader "Cache-Control", "no-cache"
+            req.send
+            t0 = Timer
+            Do While Not req.WaitForResponse(0)
+                DoEvents
+                If Timer < t0 Or Timer - t0 > timeoutSec + 60 Then
+                    req.Abort
+                    mDetail = mDetail & comp & ": timed out; "
+                    mSoftFail = True
+                    Exit Function
+                End If
+            Loop
+        Case Else
+            Set req = CreateObject("MSXML2.ServerXMLHTTP.6.0")
+            req.setTimeouts 15000, 30000, 30000, timeoutSec * 1000
+            px = IeProxy()
+            If Len(px) > 0 Then req.setProxy 2, px
             req.Open "GET", url, False
             req.setRequestHeader "Cache-Control", "no-cache"
             req.send
@@ -460,6 +483,7 @@ Private Function TryGet(ByVal kind As Long, ByVal url As String, ByVal timeoutSe
     Exit Function
 Fail:
     mDetail = mDetail & comp & ": " & Err.Description & "; "
+    mSoftFail = True                        ' let the next component try
 End Function
 
 ' The proxy that Windows / Internet Options uses, as "host:port", or "" for a direct connection.
