@@ -22,16 +22,11 @@
           <box id="box_grpUtilities_1" boxStyle="vertical">
             <button id="btnKeepOnlyHighlighted" getVisible="IsToolVisible" label="Keep Highlighted Rows" screentip="Keep Only Highlighted Cell Rows" size="normal" image="btnKeepOnlyHighlighted" tag="Keep_Only_Selected.Keep_Only_Selected" onAction="RunMacro"/>
             <button id="btnFillDownBlanks" getVisible="IsToolVisible" label="Fill Down Blanks" screentip="Fill Down Blanks" size="normal" image="btnFillDownBlanks" tag="Fill_Down.FillDownBlanks" onAction="RunMacro"/>
-            <button id="btnDaburSaleFormatHA" getVisible="IsToolVisible" label="Dabur Sale Format" screentip="Dabur Sale Fromat HA" size="normal" image="btnDaburSaleFormatHA" tag="Dabur_SaleFromat_HA.Dabur_SaleFromat_HA" onAction="RunMacro"/>
+            <button id="btnConvertSelectedCells" getVisible="IsToolVisible" label="Convert Selected Cells" screentip="Convert Selected Cells" size="normal" image="btnConvertSelectedCells" tag="ConvertDatesAndNumbers.ConvertSelectedCells" onAction="RunMacro"/>
           </box>
           <box id="box_grpUtilities_2" boxStyle="vertical">
-            <button id="btnConvertSelectedCells" getVisible="IsToolVisible" label="Convert Selected Cells" screentip="Convert Selected Cells" size="normal" image="btnConvertSelectedCells" tag="ConvertDatesAndNumbers.ConvertSelectedCells" onAction="RunMacro"/>
-            <button id="btnDaburEInvoice" getVisible="IsToolVisible" label="Dabur E-Invoice" screentip="DABUR E-INVOICE" size="normal" image="btnDaburEInvoice" tag="DABUR.DABUR_E_INVOICE" onAction="RunMacro"/>
             <button id="btnCombineHeaderClean" getVisible="IsToolVisible" label="Wisdom_Combine Header + Clean" screentip="Combine Header And Clean" size="normal" image="btnCombineHeaderClean" tag="CombineHeaderAndClean.CombineHeaderAndClean" onAction="RunMacro"/>
-          </box>
-          <box id="box_grpUtilities_3" boxStyle="vertical">
             <button id="btnPasswordBreaker" getVisible="IsToolVisible" label="Password Breaker" screentip="Password Breaker" size="normal" image="btnPasswordBreaker" tag="Break_Password.PasswordBreaker" onAction="RunMacro"/>
-            <button id="btnWisdomStkreport" getVisible="IsToolVisible" label="Wisdom Stock Report" screentip="Stkreport.Wisdom_Stkreport" size="normal" image="btnWisdomStkreport" tag="Wisdom_Stkreport.Wisdom_Stkreport" onAction="RunMacro"/>
             <button id="btnBillScript" getVisible="IsToolVisible" label="Bill Script" screentip="Copy a script that ticks the selected bills (Ctrl+Shift+E)" size="normal" image="btnBillScript" tag="BillScript.GenerateBillScript" onAction="RunMacro"/>
           </box>
         </group>

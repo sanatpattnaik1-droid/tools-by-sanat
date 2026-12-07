@@ -13,6 +13,7 @@ Option Compare Text
 ' If both are given the PC gets the union of the two. The About group (Settings, Check for updates) is always shown.
 ' The ribbon reads this once when Excel starts, so a change needs an Excel restart.
 '
+' A tool that is not on the ribbon (hidden in ribbon-layout.xlsx) has no line here.
 ' Add a new tool = add a Reg line in LoadTools (group id, button id, tag). check-access.ps1 compares this table with the ribbon XML.
 
 Private Const KEY_PROFILE As String = "tools_profile"
@@ -173,12 +174,9 @@ Private Sub LoadTools()
     Reg "grpRetail", "btnBlinkitPO", "BlinkitPOFormatter.FormatBlinkitPO"
     Reg "grpUtilities", "btnKeepOnlyHighlighted", "Keep_Only_Selected.Keep_Only_Selected"
     Reg "grpUtilities", "btnFillDownBlanks", "Fill_Down.FillDownBlanks"
-    Reg "grpUtilities", "btnDaburSaleFormatHA", "Dabur_SaleFromat_HA.Dabur_SaleFromat_HA"
     Reg "grpUtilities", "btnConvertSelectedCells", "ConvertDatesAndNumbers.ConvertSelectedCells"
-    Reg "grpUtilities", "btnDaburEInvoice", "DABUR.DABUR_E_INVOICE"
     Reg "grpUtilities", "btnCombineHeaderClean", "CombineHeaderAndClean.CombineHeaderAndClean"
     Reg "grpUtilities", "btnPasswordBreaker", "Break_Password.PasswordBreaker"
-    Reg "grpUtilities", "btnWisdomStkreport", "Wisdom_Stkreport.Wisdom_Stkreport"
     Reg "grpUtilities", "btnBillScript", "BillScript.GenerateBillScript"
     Reg "grpDms", "btnDmsCustomerSale", "DMS_REP.DMS_REP"
     Reg "grpDms", "btnDmsHsnSummary", "DMS_HSN_SUMMARY.DMS_HSN_SUMMARY"
