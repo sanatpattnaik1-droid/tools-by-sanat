@@ -10,12 +10,12 @@
           <button id="btnVanWiseOutstanding" getVisible="IsToolVisible" label="Van Wise Outstanding" screentip="Van_Wise Outstanding Report" size="large" image="btnVanWiseOutstanding" tag="Van_Wise_Outstanding_Report.Van_Wise_Outstanding_Report" onAction="RunMacro"/>
           <button id="btnIrnUpload" getVisible="IsToolVisible" label="IRN Upload Format" screentip="IRN Upload Format" size="large" image="btnIrnUpload" tag="IRN_UPLOAD.IRN_UPLOAD" onAction="RunMacro"/>
           <button id="btnEInvoiceValidation" getVisible="IsToolVisible" label="E-Invoice Validation" screentip="E Invoice Validation" size="large" image="btnEInvoiceValidation" tag="E_Invoice_Validation.E_Invoice_Validation" onAction="RunMacro"/>
+          <button id="btnMaricoHideColumns" getVisible="IsToolVisible" label="Marico Hide Columns" screentip="Marico Hide Unwanted Columns" size="large" image="btnMaricoHideColumns" tag="Marico_HideUnwantedColumns.Marico_HideUnwantedColumns" onAction="RunMacro"/>
         </group>
 
         <group id="grpRetail" getVisible="IsToolVisible" label="Buyer Tools">
           <button id="btnFlipkartPO" getVisible="IsToolVisible" label="Flipkart PO Format" screentip="Flipkart PO Formatter" size="large" image="btnFlipkartPO" tag="Flipkart_PO_formatter.Flipkart_PO_formatter" onAction="RunMacro"/>
           <button id="btnBlinkitPO" getVisible="IsToolVisible" label="Blinkit PO Format" screentip="Blinkit PO Format" size="large" image="btnBlinkitPO" tag="BlinkitPOFormatter.FormatBlinkitPO" onAction="RunMacro"/>
-          <button id="btnMaricoHideColumns" getVisible="IsToolVisible" label="Marico Hide Columns" screentip="Marico Hide Unwanted Columns" size="large" image="btnMaricoHideColumns" tag="Marico_HideUnwantedColumns.Marico_HideUnwantedColumns" onAction="RunMacro"/>
         </group>
 
         <group id="grpUtilities" getVisible="IsToolVisible" label="Utilities">
