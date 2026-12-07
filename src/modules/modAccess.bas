@@ -152,12 +152,16 @@ Private Sub Reg(ByVal grp As String, ByVal btn As String, ByVal tag As String)
     mGroup(mToolCount) = grp: mButton(mToolCount) = btn: mTag(mToolCount) = tag
 End Sub
 
-' Profiles: name -> group ids and/or button ids, separated by ;
-' (the keyboard shortcut Ctrl+Shift+E follows the Bill Script button.)
-' Example once the split is decided:   mProfiles("accounts") = "grpHaReports;grpUtilities;btnBillScript"
+' Profiles: name -> group ids and/or button ids, separated by ; ("all" = every tool).
+' A PC picks one with   tools_profile=admin   in settings.csv. Two levels for now:
+'   admin  every tool
+'   staff  everything except Bill Bot, Buyer Tools, Reliance and Mavic Report (leaves HA Reports and Utilities)
+' (the keyboard shortcut Ctrl+Shift+E follows the Bill Script button, which is in Utilities.)
 Private Sub LoadProfiles()
     Set mProfiles = CreateObject("Scripting.Dictionary")
     mProfiles.CompareMode = 1
+    mProfiles("admin") = "all"
+    mProfiles("staff") = "grpHaReports;grpUtilities"
 End Sub
 
 ' Group id, button id, tag: the same ids and tags as src\ribbon\customUI14.xml.
