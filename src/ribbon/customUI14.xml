@@ -1,68 +1,68 @@
-<customUI xmlns="http://schemas.microsoft.com/office/2009/07/customui">
+<customUI xmlns="http://schemas.microsoft.com/office/2009/07/customui" onLoad="RibbonLoaded">
   <ribbon>
     <tabs>
       <tab id="tabToolsBySanat" label="Tools by Sanat v2" insertAfterMso="TabDeveloper">
 
-        <group id="grpHaReports" label="HA Reports">
-          <button id="btnCompWiseSaleRegister" label="Company Sale Register" screentip="Cmp Wise Sale Register (Detail)" size="large" image="btnCompWiseSaleRegister" tag="COMP_W_REG_D.COMP_W_REG_D" onAction="RunMacro"/>
-          <button id="btnPartyReceivingSummary" label="Receiving Summary" screentip="Party Wise Receiving Summary" size="large" image="btnPartyReceivingSummary" tag="Sale_Receiving_Summary.Receiving_Summary" onAction="RunMacro"/>
-          <button id="btnCollectionOutstanding" label="Collection Outstanding" screentip="Collection Outstanding Report Setup" size="large" image="btnCollectionOutstanding" tag="Collection_Outstanding_Report1.Collection_Outstanding_Report" onAction="RunMacro"/>
-          <button id="btnVanWiseOutstanding" label="Van Wise Outstanding" screentip="Van_Wise Outstanding Report" size="large" image="btnVanWiseOutstanding" tag="Van_Wise_Outstanding_Report.Van_Wise_Outstanding_Report" onAction="RunMacro"/>
-          <button id="btnIrnUpload" label="IRN Upload Format" screentip="IRN Upload Format" size="large" image="btnIrnUpload" tag="IRN_UPLOAD.IRN_UPLOAD" onAction="RunMacro"/>
-          <button id="btnEInvoiceValidation" label="E-Invoice Validation" screentip="E Invoice Validation" size="large" image="btnEInvoiceValidation" tag="E_Invoice_Validation.E_Invoice_Validation" onAction="RunMacro"/>
+        <group id="grpHaReports" getVisible="IsToolVisible" label="HA Reports">
+          <button id="btnCompWiseSaleRegister" getVisible="IsToolVisible" label="Company Sale Register" screentip="Cmp Wise Sale Register (Detail)" size="large" image="btnCompWiseSaleRegister" tag="COMP_W_REG_D.COMP_W_REG_D" onAction="RunMacro"/>
+          <button id="btnPartyReceivingSummary" getVisible="IsToolVisible" label="Receiving Summary" screentip="Party Wise Receiving Summary" size="large" image="btnPartyReceivingSummary" tag="Sale_Receiving_Summary.Receiving_Summary" onAction="RunMacro"/>
+          <button id="btnCollectionOutstanding" getVisible="IsToolVisible" label="Collection Outstanding" screentip="Collection Outstanding Report Setup" size="large" image="btnCollectionOutstanding" tag="Collection_Outstanding_Report1.Collection_Outstanding_Report" onAction="RunMacro"/>
+          <button id="btnVanWiseOutstanding" getVisible="IsToolVisible" label="Van Wise Outstanding" screentip="Van_Wise Outstanding Report" size="large" image="btnVanWiseOutstanding" tag="Van_Wise_Outstanding_Report.Van_Wise_Outstanding_Report" onAction="RunMacro"/>
+          <button id="btnIrnUpload" getVisible="IsToolVisible" label="IRN Upload Format" screentip="IRN Upload Format" size="large" image="btnIrnUpload" tag="IRN_UPLOAD.IRN_UPLOAD" onAction="RunMacro"/>
+          <button id="btnEInvoiceValidation" getVisible="IsToolVisible" label="E-Invoice Validation" screentip="E Invoice Validation" size="large" image="btnEInvoiceValidation" tag="E_Invoice_Validation.E_Invoice_Validation" onAction="RunMacro"/>
         </group>
 
-        <group id="grpRetail" label="Buyer Tools">
-          <button id="btnFlipkartPO" label="Flipkart PO Format" screentip="Flipkart PO Formatter" size="large" image="btnFlipkartPO" tag="Flipkart_PO_formatter.Flipkart_PO_formatter" onAction="RunMacro"/>
-          <button id="btnBlinkitPO" label="Blinkit PO Format" screentip="Blinkit PO Format" size="large" image="btnBlinkitPO" tag="BlinkitPOFormatter.FormatBlinkitPO" onAction="RunMacro"/>
-          <button id="btnMaricoHideColumns" label="Marico Hide Columns" screentip="Marico Hide Unwanted Columns" size="large" image="btnMaricoHideColumns" tag="Marico_HideUnwantedColumns.Marico_HideUnwantedColumns" onAction="RunMacro"/>
+        <group id="grpRetail" getVisible="IsToolVisible" label="Buyer Tools">
+          <button id="btnFlipkartPO" getVisible="IsToolVisible" label="Flipkart PO Format" screentip="Flipkart PO Formatter" size="large" image="btnFlipkartPO" tag="Flipkart_PO_formatter.Flipkart_PO_formatter" onAction="RunMacro"/>
+          <button id="btnBlinkitPO" getVisible="IsToolVisible" label="Blinkit PO Format" screentip="Blinkit PO Format" size="large" image="btnBlinkitPO" tag="BlinkitPOFormatter.FormatBlinkitPO" onAction="RunMacro"/>
+          <button id="btnMaricoHideColumns" getVisible="IsToolVisible" label="Marico Hide Columns" screentip="Marico Hide Unwanted Columns" size="large" image="btnMaricoHideColumns" tag="Marico_HideUnwantedColumns.Marico_HideUnwantedColumns" onAction="RunMacro"/>
         </group>
 
-        <group id="grpUtilities" label="Utilities">
+        <group id="grpUtilities" getVisible="IsToolVisible" label="Utilities">
           <box id="box_grpUtilities_1" boxStyle="vertical">
-            <button id="btnKeepOnlyHighlighted" label="Keep Highlighted Rows" screentip="Keep Only Highlighted Cell Rows" size="normal" image="btnKeepOnlyHighlighted" tag="Keep_Only_Selected.Keep_Only_Selected" onAction="RunMacro"/>
-            <button id="btnFillDownBlanks" label="Fill Down Blanks" screentip="Fill Down Blanks" size="normal" image="btnFillDownBlanks" tag="Fill_Down.FillDownBlanks" onAction="RunMacro"/>
-            <button id="btnDaburSaleFormatHA" label="Dabur Sale Format" screentip="Dabur Sale Fromat HA" size="normal" image="btnDaburSaleFormatHA" tag="Dabur_SaleFromat_HA.Dabur_SaleFromat_HA" onAction="RunMacro"/>
+            <button id="btnKeepOnlyHighlighted" getVisible="IsToolVisible" label="Keep Highlighted Rows" screentip="Keep Only Highlighted Cell Rows" size="normal" image="btnKeepOnlyHighlighted" tag="Keep_Only_Selected.Keep_Only_Selected" onAction="RunMacro"/>
+            <button id="btnFillDownBlanks" getVisible="IsToolVisible" label="Fill Down Blanks" screentip="Fill Down Blanks" size="normal" image="btnFillDownBlanks" tag="Fill_Down.FillDownBlanks" onAction="RunMacro"/>
+            <button id="btnDaburSaleFormatHA" getVisible="IsToolVisible" label="Dabur Sale Format" screentip="Dabur Sale Fromat HA" size="normal" image="btnDaburSaleFormatHA" tag="Dabur_SaleFromat_HA.Dabur_SaleFromat_HA" onAction="RunMacro"/>
           </box>
           <box id="box_grpUtilities_2" boxStyle="vertical">
-            <button id="btnConvertSelectedCells" label="Convert Selected Cells" screentip="Convert Selected Cells" size="normal" image="btnConvertSelectedCells" tag="ConvertDatesAndNumbers.ConvertSelectedCells" onAction="RunMacro"/>
-            <button id="btnDaburEInvoice" label="Dabur E-Invoice" screentip="DABUR E-INVOICE" size="normal" image="btnDaburEInvoice" tag="DABUR.DABUR_E_INVOICE" onAction="RunMacro"/>
-            <button id="btnCombineHeaderClean" label="Wisdom_Combine Header + Clean" screentip="Combine Header And Clean" size="normal" image="btnCombineHeaderClean" tag="CombineHeaderAndClean.CombineHeaderAndClean" onAction="RunMacro"/>
+            <button id="btnConvertSelectedCells" getVisible="IsToolVisible" label="Convert Selected Cells" screentip="Convert Selected Cells" size="normal" image="btnConvertSelectedCells" tag="ConvertDatesAndNumbers.ConvertSelectedCells" onAction="RunMacro"/>
+            <button id="btnDaburEInvoice" getVisible="IsToolVisible" label="Dabur E-Invoice" screentip="DABUR E-INVOICE" size="normal" image="btnDaburEInvoice" tag="DABUR.DABUR_E_INVOICE" onAction="RunMacro"/>
+            <button id="btnCombineHeaderClean" getVisible="IsToolVisible" label="Wisdom_Combine Header + Clean" screentip="Combine Header And Clean" size="normal" image="btnCombineHeaderClean" tag="CombineHeaderAndClean.CombineHeaderAndClean" onAction="RunMacro"/>
           </box>
           <box id="box_grpUtilities_3" boxStyle="vertical">
-            <button id="btnPasswordBreaker" label="Password Breaker" screentip="Password Breaker" size="normal" image="btnPasswordBreaker" tag="Break_Password.PasswordBreaker" onAction="RunMacro"/>
-            <button id="btnWisdomStkreport" label="Wisdom Stock Report" screentip="Stkreport.Wisdom_Stkreport" size="normal" image="btnWisdomStkreport" tag="Wisdom_Stkreport.Wisdom_Stkreport" onAction="RunMacro"/>
-            <button id="btnBillScript" label="Bill Script" screentip="Copy a script that ticks the selected bills (Ctrl+Shift+E)" size="normal" image="btnBillScript" tag="BillScript.GenerateBillScript" onAction="RunMacro"/>
+            <button id="btnPasswordBreaker" getVisible="IsToolVisible" label="Password Breaker" screentip="Password Breaker" size="normal" image="btnPasswordBreaker" tag="Break_Password.PasswordBreaker" onAction="RunMacro"/>
+            <button id="btnWisdomStkreport" getVisible="IsToolVisible" label="Wisdom Stock Report" screentip="Stkreport.Wisdom_Stkreport" size="normal" image="btnWisdomStkreport" tag="Wisdom_Stkreport.Wisdom_Stkreport" onAction="RunMacro"/>
+            <button id="btnBillScript" getVisible="IsToolVisible" label="Bill Script" screentip="Copy a script that ticks the selected bills (Ctrl+Shift+E)" size="normal" image="btnBillScript" tag="BillScript.GenerateBillScript" onAction="RunMacro"/>
           </box>
         </group>
 
-        <group id="grpDms" label="Mavic Report">
+        <group id="grpDms" getVisible="IsToolVisible" label="Mavic Report">
           <menu id="mnu_Dms" label="Mavic Report" size="large" image="mnu_Dms" itemSize="normal">
-            <button id="btnDmsCustomerSale" label="Customer Wise Sale" screentip="Customer Wise Sale Detail DMS" image="btnDmsCustomerSale" tag="DMS_REP.DMS_REP" onAction="RunMacro"/>
-            <button id="btnDmsHsnSummary" label="HSN Summary" screentip="DMS HSN Summary" image="btnDmsHsnSummary" tag="DMS_HSN_SUMMARY.DMS_HSN_SUMMARY" onAction="RunMacro"/>
-            <button id="btnDmsStock" label="Stock Statement" screentip="DMS Stock Statement" image="btnDmsStock" tag="DMS_STK.DMS_STK" onAction="RunMacro"/>
-            <button id="btnEInvoiceDmsMax" label="E-Invoice Format MAX" screentip="E Invoice Format DMS MAX" image="btnEInvoiceDmsMax" tag="E_invoice_Format_DMS_MAX.E_invoice_Format_DMS_MAX" onAction="RunMacro"/>
+            <button id="btnDmsCustomerSale" getVisible="IsToolVisible" label="Customer Wise Sale" screentip="Customer Wise Sale Detail DMS" image="btnDmsCustomerSale" tag="DMS_REP.DMS_REP" onAction="RunMacro"/>
+            <button id="btnDmsHsnSummary" getVisible="IsToolVisible" label="HSN Summary" screentip="DMS HSN Summary" image="btnDmsHsnSummary" tag="DMS_HSN_SUMMARY.DMS_HSN_SUMMARY" onAction="RunMacro"/>
+            <button id="btnDmsStock" getVisible="IsToolVisible" label="Stock Statement" screentip="DMS Stock Statement" image="btnDmsStock" tag="DMS_STK.DMS_STK" onAction="RunMacro"/>
+            <button id="btnEInvoiceDmsMax" getVisible="IsToolVisible" label="E-Invoice Format MAX" screentip="E Invoice Format DMS MAX" image="btnEInvoiceDmsMax" tag="E_invoice_Format_DMS_MAX.E_invoice_Format_DMS_MAX" onAction="RunMacro"/>
           </menu>
         </group>
 
-        <group id="grpReliance" label="Reliance">
+        <group id="grpReliance" getVisible="IsToolVisible" label="Reliance">
           <box id="box_grpReliance_1" boxStyle="vertical">
-            <button id="btnSrmPoExcel" label="SRM PO Excel" screentip="SRM Po Excel" size="normal" image="btnSrmPoExcel" tag="RIL_SRM_Excel_Filter_Data.RIL_SRM_Excel_Filter_Data" onAction="RunMacro"/>
-            <button id="btnPrintSetup" label="Print Setup" screentip="Print_Setup" size="normal" image="btnPrintSetup" tag="Print_Setup_RIL.Print_Setup" onAction="RunMacro"/>
-            <button id="btnRilPoToExcel" label="RIL PO to Excel" screentip="RIL Po To Excel" size="normal" image="btnRilPoToExcel" tag="RIL_PO_TO_EXCEL.RIL_PO_TO_EXCEL" onAction="RunMacro"/>
+            <button id="btnSrmPoExcel" getVisible="IsToolVisible" label="SRM PO Excel" screentip="SRM Po Excel" size="normal" image="btnSrmPoExcel" tag="RIL_SRM_Excel_Filter_Data.RIL_SRM_Excel_Filter_Data" onAction="RunMacro"/>
+            <button id="btnPrintSetup" getVisible="IsToolVisible" label="Print Setup" screentip="Print_Setup" size="normal" image="btnPrintSetup" tag="Print_Setup_RIL.Print_Setup" onAction="RunMacro"/>
+            <button id="btnRilPoToExcel" getVisible="IsToolVisible" label="RIL PO to Excel" screentip="RIL Po To Excel" size="normal" image="btnRilPoToExcel" tag="RIL_PO_TO_EXCEL.RIL_PO_TO_EXCEL" onAction="RunMacro"/>
           </box>
           <box id="box_grpReliance_2" boxStyle="vertical">
-            <button id="btnProcessAmendment" label="Process Amendment" screentip="Process For Amendment" size="normal" image="btnProcessAmendment" tag="RIL_Process_For_Amendment.RIL_Process_For_Amendment" onAction="RunMacro"/>
-            <button id="btnInsertBrandAsn" label="Insert Brand (ASN)" screentip="Insert Brand Name ASN" size="normal" image="btnInsertBrandAsn" tag="RIL_Insert_Brand_Name_ASN.RIL_Insert_Brand_Name_ASN" onAction="RunMacro"/>
-            <button id="btnRilAppointment" label="RIL Appointment" screentip="RIL Appointment" size="normal" image="btnRilAppointment" tag="RIL_Appointment_Auto.RIL_Appointment" onAction="RunMacro"/>
+            <button id="btnProcessAmendment" getVisible="IsToolVisible" label="Process Amendment" screentip="Process For Amendment" size="normal" image="btnProcessAmendment" tag="RIL_Process_For_Amendment.RIL_Process_For_Amendment" onAction="RunMacro"/>
+            <button id="btnInsertBrandAsn" getVisible="IsToolVisible" label="Insert Brand (ASN)" screentip="Insert Brand Name ASN" size="normal" image="btnInsertBrandAsn" tag="RIL_Insert_Brand_Name_ASN.RIL_Insert_Brand_Name_ASN" onAction="RunMacro"/>
+            <button id="btnRilAppointment" getVisible="IsToolVisible" label="RIL Appointment" screentip="RIL Appointment" size="normal" image="btnRilAppointment" tag="RIL_Appointment_Auto.RIL_Appointment" onAction="RunMacro"/>
           </box>
         </group>
 
-        <group id="grpBillBot" label="Bill Bot">
+        <group id="grpBillBot" getVisible="IsToolVisible" label="Bill Bot">
           <box id="box_grpBillBot_1" boxStyle="vertical">
-            <button id="btnBillPurchase" label="Purchase Details" screentip="Bill Bot: Process Purchase Details" size="normal" image="btnBillPurchase" tag="BillBot.ProcessPurchaseDetails" onAction="RunMacro"/>
-            <button id="btnBillSale" label="Sale Details" screentip="Bill Bot: Process Sale Details" size="normal" image="btnBillSale" tag="BillBot.ProcessSaleDetails" onAction="RunMacro"/>
-            <button id="btnBillSetup" label="Bill Bot Setup" screentip="Choose the item master workbook and the bill_bot folder" size="normal" image="btnBillSetup" tag="BillBot.SetupBillBot" onAction="RunMacro"/>
+            <button id="btnBillPurchase" getVisible="IsToolVisible" label="Purchase Details" screentip="Bill Bot: Process Purchase Details" size="normal" image="btnBillPurchase" tag="BillBot.ProcessPurchaseDetails" onAction="RunMacro"/>
+            <button id="btnBillSale" getVisible="IsToolVisible" label="Sale Details" screentip="Bill Bot: Process Sale Details" size="normal" image="btnBillSale" tag="BillBot.ProcessSaleDetails" onAction="RunMacro"/>
+            <button id="btnBillSetup" getVisible="IsToolVisible" label="Bill Bot Setup" screentip="Choose the item master workbook and the bill_bot folder" size="normal" image="btnBillSetup" tag="BillBot.SetupBillBot" onAction="RunMacro"/>
           </box>
         </group>
 

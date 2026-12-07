@@ -16,11 +16,30 @@ End Sub
 
 Private Sub RunTag(ByVal tag As String)
     On Error GoTo Fail
+    If Not modAccess.CanUseTag(tag) Then          ' this PC's profile does not include the tool (also covers Ctrl+Shift+E)
+        MsgBox "This tool is not available on this PC.", vbInformation, "Tools By Sanat"
+        Exit Sub
+    End If
     If Not modGuard.CanRun(tag) Then Exit Sub    ' wrong file open: explained, nothing runs
     Application.Run "'" & ThisWorkbook.Name & "'!" & tag
     Exit Sub
 Fail:
     MsgBox "Could not run '" & tag & "'." & vbCrLf & Err.Description, vbExclamation, "Tools By Sanat"
+End Sub
+
+' Ribbon getVisible for every tool button and tool group: which tools this PC may see (see modAccess).
+Public Sub IsToolVisible(control As IRibbonControl, ByRef visible)
+    On Error GoTo ShowIt
+    visible = modAccess.IsVisible(control.Id)
+    Exit Sub
+ShowIt:
+    visible = True          ' a problem here must never make the ribbon vanish
+End Sub
+
+' Ribbon onLoad: after the ribbon is up, report a mistake in the tools settings once.
+Public Sub RibbonLoaded(ribbon As IRibbonUI)
+    On Error Resume Next
+    If Len(modAccess.Warning()) > 0 Then Application.OnTime Now + TimeSerial(0, 0, 2), "'" & ThisWorkbook.Name & "'!modAccess.ShowPendingWarning"
 End Sub
 
 ' Opens the folder with settings.csv and party_master.csv (creates empty templates if missing).

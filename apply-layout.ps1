@@ -81,13 +81,14 @@ $visible = $rows | Where-Object { -not (& $hidden $_.Group) }
 
 # ---- build the XML ----
 $x = New-Object System.Collections.Generic.List[string]
-$x.Add('<customUI xmlns="http://schemas.microsoft.com/office/2009/07/customui">'); $x.Add('  <ribbon>'); $x.Add('    <tabs>')
+$x.Add('<customUI xmlns="http://schemas.microsoft.com/office/2009/07/customui" onLoad="RibbonLoaded">'); $x.Add('  <ribbon>'); $x.Add('    <tabs>')
 $x.Add('      <tab id="tabToolsBySanat" label="Tools by Sanat v2" insertAfterMso="TabDeveloper">')
 $used = @{}
 foreach ($gname in ($visible | ForEach-Object Group | Sort-Object -Unique { $groups[$_] })) {
     $gid = if ($gids[$gname]) { $gids[$gname] } elseif ($groupId.ContainsKey($gname)) { $groupId[$gname] } else { 'grp_' + ($gname -replace '[^A-Za-z0-9]', '') }
     if ($used.ContainsKey($gid)) { throw "Two groups would get the id '$gid'. Rename one of them." }; $used[$gid] = $true
-    $x.Add(''); $x.Add("        <group id=`"$gid`" label=`"$(Esc $gname)`">")
+    $gv = if ($gid -ne 'grpAbout') { ' getVisible="IsToolVisible"' } else { '' }
+    $x.Add(''); $x.Add("        <group id=`"$gid`"$gv label=`"$(Esc $gname)`">")
     $inGroup = $visible | Where-Object Group -eq $gname
     if (@($inGroup | Where-Object Size -eq 'Menu').Count) {
         # a "Menu" group is ONE compact drop-down button that lists its buttons (good for rarely used tools)
@@ -96,8 +97,8 @@ foreach ($gname in ($visible | ForEach-Object Group | Sort-Object -Unique { $gro
         $x.Add("          <menu id=`"$mid`" label=`"$(Esc $gname)`" size=`"large`" image=`"$mid`" itemSize=`"normal`">")
         foreach ($i in ($inGroup | Sort-Object { [int]$_.Col }, { [int]$_.Pos }, { $_.Row })) {
             $m = $master[$i.Id]; $tip = if ($i.Full) { " screentip=`"$(Esc $i.Full)`"" } else { '' }
-            $act = if ($m.tag) { " tag=`"$(Esc $m.tag)`" onAction=`"RunMacro`"" } elseif ($m.onAction) { " onAction=`"$($m.onAction)`"" } else { '' }
-            $x.Add("            <button id=`"$($i.Id)`" label=`"$(Esc $i.Label)`"$tip image=`"$($i.Id)`"$act/>")
+            $vis = if ($m.tag) { ' getVisible="IsToolVisible"' } else { '' }; $act = if ($m.tag) { " tag=`"$(Esc $m.tag)`" onAction=`"RunMacro`"" } elseif ($m.onAction) { " onAction=`"$($m.onAction)`"" } else { '' }
+            $x.Add("            <button id=`"$($i.Id)`"$vis label=`"$(Esc $i.Label)`"$tip image=`"$($i.Id)`"$act/>")
         }
         $x.Add('          </menu>'); $x.Add('        </group>')
         continue
@@ -111,8 +112,8 @@ foreach ($gname in ($visible | ForEach-Object Group | Sort-Object -Unique { $gro
         if ($large.Count) {
             foreach ($i in $items) { $x.Add($(
                 $m = $master[$i.Id]; $tip = if ($i.Full) { " screentip=`"$(Esc $i.Full)`"" } else { '' }
-                $act = if ($m.tag) { " tag=`"$(Esc $m.tag)`" onAction=`"RunMacro`"" } elseif ($m.onAction) { " onAction=`"$($m.onAction)`"" } else { '' }
-                "          <button id=`"$($i.Id)`" label=`"$(Esc $i.Label)`"$tip size=`"large`" image=`"$($i.Id)`"$act/>")) }
+                $vis = if ($m.tag) { ' getVisible="IsToolVisible"' } else { '' }; $act = if ($m.tag) { " tag=`"$(Esc $m.tag)`" onAction=`"RunMacro`"" } elseif ($m.onAction) { " onAction=`"$($m.onAction)`"" } else { '' }
+                "          <button id=`"$($i.Id)`"$vis label=`"$(Esc $i.Label)`"$tip size=`"large`" image=`"$($i.Id)`"$act/>")) }
         }
         else {
             if ($items.Count -gt 3) { throw "Group '$gname', column $($s.Name) has $($items.Count) buttons. The most a stack holds is 3. Use another Column." }
@@ -122,8 +123,8 @@ foreach ($gname in ($visible | ForEach-Object Group | Sort-Object -Unique { $gro
                 $m = $master[$i.Id]
                 if ($m.kind -eq 'label') { $x.Add("            <labelControl id=`"lblVersion`" getLabel=`"GetVersionLabel`"/>"); continue }
                 $tip = if ($i.Full) { " screentip=`"$(Esc $i.Full)`"" } else { '' }
-                $act = if ($m.tag) { " tag=`"$(Esc $m.tag)`" onAction=`"RunMacro`"" } elseif ($m.onAction) { " onAction=`"$($m.onAction)`"" } else { '' }
-                $x.Add("            <button id=`"$($i.Id)`" label=`"$(Esc $i.Label)`"$tip size=`"normal`" image=`"$($i.Id)`"$act/>")
+                $vis = if ($m.tag) { ' getVisible="IsToolVisible"' } else { '' }; $act = if ($m.tag) { " tag=`"$(Esc $m.tag)`" onAction=`"RunMacro`"" } elseif ($m.onAction) { " onAction=`"$($m.onAction)`"" } else { '' }
+                $x.Add("            <button id=`"$($i.Id)`"$vis label=`"$(Esc $i.Label)`"$tip size=`"normal`" image=`"$($i.Id)`"$act/>")
             }
             $x.Add('          </box>')
         }
